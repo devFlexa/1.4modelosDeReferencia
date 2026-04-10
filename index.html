@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1.4: Modelos de Referência</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-answer { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .wrong-answer { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .layer-box { transition: transform 0.2s; }
+        .layer-box:hover { transform: scale(1.02); z-index: 10; position: relative; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-purple-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-layer-group text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Redes de Computadores</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar / Table of Contents -->
+        <aside class="md:w-1/4 flex-shrink-0 relative hidden md:block">
+            <div class="sticky top-24 bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                <h3 class="font-bold text-lg mb-4 text-purple-800 border-b pb-2">Índice da Aula</h3>
+                <ul class="space-y-3 text-sm font-medium text-gray-600">
+                    <li><a href="#intro" class="hover:text-purple-600 transition-colors"><i class="fas fa-play-circle mr-2 w-4"></i>1.4 Introdução</a></li>
+                    <li><a href="#osi" class="hover:text-purple-600 transition-colors"><i class="fas fa-cubes mr-2 w-4"></i>1.4.1 Modelo OSI</a></li>
+                    <li><a href="#tcpip" class="hover:text-purple-600 transition-colors"><i class="fas fa-network-wired mr-2 w-4"></i>1.4.2 Modelo TCP/IP</a></li>
+                    <li><a href="#comparacao" class="hover:text-purple-600 transition-colors"><i class="fas fa-balance-scale mr-2 w-4"></i>OSI vs TCP/IP</a></li>
+                    <li><a href="#exercicios" class="hover:text-purple-600 transition-colors"><i class="fas fa-tasks mr-2 w-4"></i>Exercícios</a></li>
+                    <li><a href="#desafio" class="hover:text-purple-600 transition-colors"><i class="fas fa-trophy mr-2 w-4"></i>Desafio Prático</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="md:w-3/4 space-y-12">
+            
+            <!-- Header section -->
+            <header id="intro" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 fade-in">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-fuchsia-600">1.4 Modelos de Referência</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    A comunicação em rede é um processo altamente complexo. Imagine ter que criar um software que lida com a interface do usuário, a criptografia, a rota global da internet e ainda controla a voltagem do cabo de rede! Para resolver isso, usamos <strong>Modelos de Referência em Camadas</strong>. Eles dividem o problema enorme em partes menores (camadas), onde cada camada tem uma função específica e conversa apenas com a camada de cima e a de baixo.
+                </p>
+            </header>
+
+            <!-- 1.4.1 Modelo OSI -->
+            <section id="osi" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-fuchsia-100 p-3 rounded-lg text-fuchsia-700"><i class="fas fa-cubes text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.4.1 O Modelo OSI</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-6 text-gray-700">
+                        O modelo <strong>OSI (Open Systems Interconnection)</strong> foi criado pela ISO como um padrão teórico mundial. Ele divide a comunicação em <strong>7 camadas</strong>. Embora a internet não use o modelo OSI estritamente na prática, ele é a linguagem universal usada por profissionais de TI para explicar e diagnosticar problemas em redes.
+                    </p>
+                    
+                    <div class="bg-fuchsia-50 border-l-4 border-fuchsia-400 p-4 mb-6">
+                        <p class="text-fuchsia-900 text-sm">
+                            <strong>Analogia dos Correios:</strong> Pense em enviar uma carta corporativa. Você escreve a carta (Aplicação), seu assistente traduz e coloca em um envelope padrão (Apresentação), o gerente do escritório decide enviar (Sessão), os Correios escolhem se vai via registrada ou normal (Transporte), determinam as rotas dos caminhões (Rede), os motoristas dirigem de uma agência a outra (Enlace), e finalmente os pneus tocam o asfalto (Física).
+                        </p>
+                    </div>
+
+                    <!-- As 7 Camadas do OSI -->
+                    <div class="flex flex-col-reverse gap-2"> <!-- flex-col-reverse so we list 1 to 7 but show 7 at top -->
+                        
+                        <!-- Camada 1 -->
+                        <div class="layer-box bg-gray-100 border border-gray-300 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-gray-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">1</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Camada Física (Physical)</h4>
+                                <p class="text-sm text-gray-600 mt-1">Transmissão bruta de bits (0s e 1s) pelo canal de comunicação. Trata de cabos, conectores, voltagem, ondas de rádio (Wi-Fi) e luz (Fibra).</p>
+                            </div>
+                        </div>
+
+                        <!-- Camada 2 -->
+                        <div class="layer-box bg-slate-100 border border-slate-300 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-slate-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">2</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Camada de Enlace de Dados (Data Link)</h4>
+                                <p class="text-sm text-gray-600 mt-1">Organiza os bits em quadros (frames) e detecta/corrige erros físicos. Usa endereços físicos (MAC Address) para mover dados na mesma rede local (Switches).</p>
+                            </div>
+                        </div>
+
+                        <!-- Camada 3 -->
+                        <div class="layer-box bg-blue-50 border border-blue-200 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">3</div>
+                            <div>
+                                <h4 class="font-bold text-blue-900">Camada de Rede (Network)</h4>
+                                <p class="text-sm text-gray-600 mt-1">Responsável pelo <strong>roteamento</strong> dos pacotes da origem até o destino através de múltiplas redes. Aqui vivem os Roteadores e o <strong>Endereço IP</strong>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Camada 4 -->
+                        <div class="layer-box bg-indigo-50 border border-indigo-200 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-indigo-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">4</div>
+                            <div>
+                                <h4 class="font-bold text-indigo-900">Camada de Transporte (Transport)</h4>
+                                <p class="text-sm text-gray-600 mt-1">Garante a entrega da mensagem ponta-a-ponto de forma confiável (ou não). Segmenta os dados e lida com as Portas lógicas. Protocolos principais: TCP e UDP.</p>
+                            </div>
+                        </div>
+
+                        <!-- Camada 5 -->
+                        <div class="layer-box bg-violet-50 border border-violet-200 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-violet-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">5</div>
+                            <div>
+                                <h4 class="font-bold text-violet-900">Camada de Sessão (Session)</h4>
+                                <p class="text-sm text-gray-600 mt-1">Estabelece, gerencia e encerra as conexões (sessões) entre os computadores que estão se comunicando. Permite a retomada de downloads, por exemplo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Camada 6 -->
+                        <div class="layer-box bg-purple-50 border border-purple-200 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">6</div>
+                            <div>
+                                <h4 class="font-bold text-purple-900">Camada de Apresentação (Presentation)</h4>
+                                <p class="text-sm text-gray-600 mt-1">É o "tradutor" da rede. Cuida da formatação dos dados (ex: converter para UTF-8), compressão de dados (ZIP, JPEG) e criptografia (SSL/TLS).</p>
+                            </div>
+                        </div>
+
+                        <!-- Camada 7 -->
+                        <div class="layer-box bg-fuchsia-50 border border-fuchsia-200 p-4 rounded-lg flex items-center">
+                            <div class="w-16 h-16 flex-shrink-0 bg-fuchsia-500 text-white rounded-full flex items-center justify-center font-bold text-xl mr-4 shadow">7</div>
+                            <div>
+                                <h4 class="font-bold text-fuchsia-900">Camada de Aplicação (Application)</h4>
+                                <p class="text-sm text-gray-600 mt-1">É a camada mais próxima do usuário final. Fornece serviços de rede para os aplicativos (navegadores, email). Protocolos comuns: HTTP, HTTPS, FTP, SMTP, DNS.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.4.2 Modelo TCP/IP -->
+            <section id="tcpip" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-100 p-3 rounded-lg text-blue-700"><i class="fas fa-network-wired text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.4.2 O Modelo TCP/IP</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        Enquanto o OSI é o modelo teórico idealizado, o <strong>Modelo TCP/IP é a realidade prática</strong>. Ele foi desenvolvido pelo Departamento de Defesa dos EUA (ARPANET) e é o alicerce sob o qual a internet atual funciona. É mais simples, pragmático e possui apenas <strong>4 camadas</strong>.
+                    </p>
+
+                    <div class="space-y-4 mt-6">
+                        <div class="p-4 bg-teal-50 border-l-4 border-teal-500 rounded-r shadow-sm">
+                            <h4 class="font-bold text-teal-900">4. Aplicação</h4>
+                            <p class="text-sm mt-1 text-gray-700">Equivale às camadas de Aplicação, Apresentação e Sessão do OSI. Engloba todos os serviços de alto nível (HTTP, DNS, SMTP).</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r shadow-sm">
+                            <h4 class="font-bold text-blue-900">3. Transporte</h4>
+                            <p class="text-sm mt-1 text-gray-700">Idêntica à do OSI. Lida com a comunicação ponta a ponta (TCP para confiabilidade, UDP para velocidade).</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-r shadow-sm">
+                            <h4 class="font-bold text-yellow-900">2. Internet (ou Inter-rede)</h4>
+                            <p class="text-sm mt-1 text-gray-700">Equivale à camada de Rede do OSI. O rei absoluto aqui é o protocolo <strong>IP (Internet Protocol)</strong>, que roteia os dados pelo mundo.</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 border-l-4 border-gray-500 rounded-r shadow-sm">
+                            <h4 class="font-bold text-gray-800">1. Acesso à Rede (ou Enlace/Interface)</h4>
+                            <p class="text-sm mt-1 text-gray-700">Combina as camadas de Enlace e Física do OSI. Cuida de como enviar bits pelos cabos locais (Ethernet) ou pelo ar (Wi-Fi).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparação OSI x TCP/IP -->
+            <section id="comparacao" class="scroll-mt-24 fade-in">
+                <div class="bg-gradient-to-r from-purple-800 to-indigo-900 rounded-xl shadow-lg p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-balance-scale mr-3"></i>O Veredito Final</h3>
+                    <p class="mb-4 text-purple-100">
+                        Por que estudamos os dois? O TCP/IP venceu a guerra comercial porque seus protocolos já estavam funcionando na prática enquanto o OSI ainda discutia teorias. Porém, o modelo OSI venceu como a melhor forma didática de se ensinar redes e localizar falhas.
+                    </p>
+                    <p class="italic text-sm text-purple-200 border-l-2 border-purple-400 pl-4">
+                        "Se a internet fosse um idioma, o TCP/IP seria o idioma falado nas ruas, e o OSI seria a gramática formal ensinada na escola."
+                    </p>
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-300 border-2 border-dashed">
+
+            <!-- Exercícios de Fixação -->
+            <section id="exercicios" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-purple-600 p-3 rounded-lg text-white"><i class="fas fa-tasks text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Exercícios de Fixação</h2>
+                </div>
+                
+                <div class="space-y-6" id="quiz-container">
+                    
+                    <!-- Questão 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">1. O administrador da rede relata que "O problema de lentidão não é na fibra óptica, o problema é de roteamento entre nossa filial e a matriz. É um problema de camada...". Segundo o modelo OSI, a qual camada ele se refere?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">A) Camada 1 - Física</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">B) Camada 4 - Transporte</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, true, 'Correto! A Camada 3 (Rede) é a responsável pelos endereços IP e pelo ROTEAMENTO dos dados através de redes diferentes.')">C) Camada 3 - Rede</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">D) Camada 7 - Aplicação</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">2. Qual é a relação da "Camada de Aplicação" no modelo TCP/IP com o modelo OSI?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, true, 'Exato! O TCP/IP agrupa as três camadas mais altas do OSI (Aplicação, Apresentação e Sessão) em uma única e abrangente Camada de Aplicação.')">A) No TCP/IP ela agrupa as funções de Aplicação, Apresentação e Sessão do OSI.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">B) Elas são absolutamente idênticas e fazem a mesma função de roteamento.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">C) O modelo TCP/IP não possui camada de Aplicação, ele para no Transporte.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">D) A Aplicação do TCP/IP corresponde à camada Física do OSI.</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">3. Você está enviando uma foto sensível pelo WhatsApp. Qual camada do modelo OSI entra em ação para garantir que essa foto seja CRIPTOGRAFADA antes de seguir viagem pela rede?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">A) Camada 2 - Enlace</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, true, 'Mandou bem! A Camada de Apresentação (6) cuida da representação dos dados, o que inclui formatação, compressão e criptografia/descriptografia.')">B) Camada 6 - Apresentação</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">C) Camada 1 - Física</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 transition-colors" onclick="checkAnswer(this, false)">D) Camada 3 - Rede</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Desafio Prático -->
+            <section id="desafio" class="scroll-mt-24 fade-in mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-gradient-to-r from-pink-500 to-rose-600 p-3 rounded-lg text-white shadow-md"><i class="fas fa-search text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Desafio Prático: O Detetive OSI</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg border border-pink-200 overflow-hidden">
+                    <div class="bg-pink-50 p-6 border-b border-pink-100">
+                        <h3 class="font-bold text-xl text-pink-900 mb-3">Cenário: O Caos no Escritório</h3>
+                        <p class="text-gray-700 mb-4">
+                            Você é o analista de redes da empresa. Hoje o caos se instaurou e você tem três chamados na mesa. Use sua mentalidade "OSI" para dizer em qual camada o problema está ocorrendo, justificando sua resposta.
+                        </p>
+                        <ul class="list-decimal list-inside space-y-3 text-sm text-gray-800">
+                            <li><strong>Chamado 1:</strong> A secretária não consegue acessar a internet. Você inspeciona o computador e percebe que o cabo azul de rede foi mastigado pelo cachorro do chefe.</li>
+                            <li><strong>Chamado 2:</strong> O gerente financeiro tenta acessar um site de banco, mas o navegador Chrome exibe a mensagem de erro "ERR_SSL_PROTOCOL_ERROR" (Falha ao estabelecer conexão criptografada segura).</li>
+                            <li><strong>Chamado 3:</strong> Uma equipe não consegue acessar o servidor matriz em outro estado. O comando "ping" diz que o destino é inatingível (Destination Host Unreachable), sugerindo uma falha no roteador da operadora de internet.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-6 bg-white">
+                        <p class="text-sm text-gray-500 mb-3"><i class="fas fa-pencil-alt mr-2"></i>Pense nas 7 camadas do OSI e em qual camada atua o elemento que falhou em cada chamado. Depois compare com a solução.</p>
+                        <button onclick="toggleSolution()" id="btn-solution" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-2 px-6 rounded-lg transition-colors shadow-md">
+                            Ver Diário do Analista <i class="fas fa-chevron-down ml-2"></i>
+                        </button>
+                        
+                        <div id="solution-panel" class="hidden mt-6 bg-green-50 p-5 rounded-lg border border-green-200 text-sm text-green-900 space-y-4">
+                            <h4 class="font-bold text-green-800 border-b border-green-300 pb-2">Diagnóstico Oficial</h4>
+                            <div>
+                                <strong>Chamado 1 (Cabo mastigado):</strong><br>
+                                <strong>Problema na Camada 1 - FÍSICA.</strong> Justificativa: O meio de transmissão físico (cabo de cobre) está danificado, impedindo a passagem de sinais elétricos brutos.
+                            </div>
+                            <div>
+                                <strong>Chamado 2 (Erro SSL/Criptografia):</strong><br>
+                                <strong>Problema na Camada 6 - APRESENTAÇÃO.</strong> Justificativa: A conexão de internet está funcionando, mas há uma falha no processo de criptografia/formatação do protocolo seguro (SSL/TLS).
+                            </div>
+                            <div>
+                                <strong>Chamado 3 (Falha de Roteamento):</strong><br>
+                                <strong>Problema na Camada 3 - REDE.</strong> Justificativa: Os pacotes não conseguem encontrar a rota até a rede de destino (IP inatingível), e Roteadores são equipamentos que operam estritamente na Camada 3.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 text-center mt-12">
+        <p class="text-gray-400 text-sm">&copy; Aula Interativa de Redes de Computadores - Criado para fins educacionais.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Check quiz answers
+        function checkAnswer(buttonElement, isCorrect, explanation = '') {
+            const container = buttonElement.closest('.quiz-question');
+            const buttons = container.querySelectorAll('button');
+            const feedback = container.querySelector('.feedback-div');
+            
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-purple-50');
+                btn.classList.add('cursor-not-allowed', 'opacity-50');
+            });
+
+            buttonElement.classList.remove('opacity-50');
+            if (isCorrect) {
+                buttonElement.classList.add('correct-answer', 'font-bold');
+                feedback.innerHTML = `<strong><i class="fas fa-check-circle text-green-600 mr-2"></i> Correto!</strong> ${explanation}`;
+                feedback.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200', 'block');
+                feedback.classList.remove('hidden');
+            } else {
+                buttonElement.classList.add('wrong-answer', 'font-bold');
+                
+                buttons.forEach(btn => {
+                    if(btn.getAttribute('onclick').includes('true')) {
+                       btn.classList.remove('opacity-50');
+                       btn.classList.add('border-green-500', 'border-2');
+                    }
+                });
+
+                feedback.innerHTML = `<strong><i class="fas fa-times-circle text-red-600 mr-2"></i> Incorreto.</strong> Reveja o conceito na seção acima.`;
+                feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200', 'block');
+                feedback.classList.remove('hidden');
+            }
+        }
+
+        // Toggle Challenge Solution
+        function toggleSolution() {
+            const panel = document.getElementById('solution-panel');
+            const btn = document.getElementById('btn-solution');
+            
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                panel.classList.add('fade-in');
+                btn.innerHTML = 'Ocultar Diário <i class="fas fa-chevron-up ml-2"></i>';
+                btn.classList.replace('bg-pink-600', 'bg-gray-500');
+                btn.classList.replace('hover:bg-pink-700', 'hover:bg-gray-600');
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('fade-in');
+                btn.innerHTML = 'Ver Diário do Analista <i class="fas fa-chevron-down ml-2"></i>';
+                btn.classList.replace('bg-gray-500', 'bg-pink-600');
+                btn.classList.replace('hover:bg-gray-600', 'hover:bg-pink-700');
+            }
+        }
+    </script>
+</body>
+</html>
